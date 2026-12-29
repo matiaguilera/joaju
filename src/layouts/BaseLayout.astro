@@ -73,22 +73,40 @@ const {
         }
 
         const menu = document.querySelector("[data-mobile-menu]");
-        menu?.querySelectorAll("a").forEach((link) => {
-          link.addEventListener("click", () => {
-            menu.open = false;
-          });
-        });
+        const summary = menu.querySelector("summary");
+        let closeTimer;
 
-        document.addEventListener("pointerdown", (event) => {
-          if (menu?.open && !menu.contains(event.target)) {
+        // Deja terminar la salida del panel (160 ms, ver global.css) antes de cerrar el <details>.
+        const closeMenu = () => {
+          if (!menu.open || "closing" in menu.dataset) return;
+          menu.dataset.closing = "";
+          closeTimer = setTimeout(() => {
             menu.open = false;
+            delete menu.dataset.closing;
+          }, 160);
+        };
+
+        summary.addEventListener("click", (event) => {
+          if (!menu.open) return;
+          event.preventDefault();
+          if ("closing" in menu.dataset) {
+            clearTimeout(closeTimer);
+            delete menu.dataset.closing;
+          } else {
+            closeMenu();
           }
         });
 
+        menu.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
+
+        document.addEventListener("pointerdown", (event) => {
+          if (!menu.contains(event.target)) closeMenu();
+        });
+
         document.addEventListener("keydown", (event) => {
-          if (event.key === "Escape" && menu?.open) {
-            menu.open = false;
-            menu.querySelector("summary").focus();
+          if (event.key === "Escape" && menu.open) {
+            closeMenu();
+            summary.focus();
           }
         });
       })();
