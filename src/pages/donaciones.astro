@@ -19,7 +19,11 @@ const helpOptions = [
 ];
 ---
 
-<BaseLayout title="Donaciones | Joaju" description="Contanos cómo te gustaría colaborar con Joaju: donaciones, voluntariado, servicios o alianzas.">
+<BaseLayout
+  title="Donaciones | Joaju"
+  description="Contanos cómo te gustaría colaborar con Joaju en Paraguay: donaciones, voluntariado, servicios o alianzas."
+  breadcrumbs={[{ name: "Donaciones", path: "/donaciones/" }]}
+>
   <main class="relative overflow-clip py-14 md:py-20">
     <div class="pointer-events-none absolute -right-40 -top-48 h-[520px] w-[520px] rounded-full bg-joaju-sand" aria-hidden="true"></div>
     <section class="container-joaju relative grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">

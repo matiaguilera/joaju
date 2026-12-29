@@ -104,7 +104,7 @@ const icons: Record<string, string[]> = {
 };
 ---
 
-<BaseLayout title="Joaju - Dibujando el Futuro" home>
+<BaseLayout home>
   <div
     id="donation-success"
     class="fixed left-1/2 top-24 z-50 hidden w-[min(92vw,520px)] -translate-x-1/2 rounded-3xl border-2 border-joaju-yellow bg-white px-5 py-4 text-joaju-dark shadow-soft"
@@ -312,13 +312,13 @@ const icons: Record<string, string[]> = {
               Elegí un año para explorar las actividades realizadas y entrar luego al detalle completo de cada una.
             </p>
           </div>
-          <a href="/actividades" class="link-arrow">Ver todas las actividades <HandArrow /></a>
+          <a href="/actividades/" class="link-arrow">Ver todas las actividades <HandArrow /></a>
         </div>
 
         <div class="mt-12 grid grid-cols-2 gap-4 md:grid-cols-5">
           {activitiesByYear.map(({ year, items }, index) => (
             <a
-              href={`/actividades/${year}`}
+              href={`/actividades/${year}/`}
               class="card group relative flex flex-col overflow-hidden px-4 py-5 transition duration-200 last:col-span-2 hover:-translate-y-1.5 hover:shadow-soft md:p-6 md:last:col-span-1"
               data-animate="up"
               style={`transition-delay:${index * 80}ms`}
@@ -413,7 +413,7 @@ const icons: Record<string, string[]> = {
             ¡Este es tu momento!
           </p>
           <div class="mt-9 flex flex-wrap gap-4">
-            <a class="btn btn-dark min-w-[200px]" href="/donaciones">Quiero ayudar</a>
+            <a class="btn btn-dark min-w-[200px]" href="/donaciones/">Quiero ayudar</a>
             <a class="btn btn-outline min-w-[200px]" href="https://instagram.com/joajupy" target="_blank" rel="noopener noreferrer">Seguinos en Instagram</a>
           </div>
         </div>

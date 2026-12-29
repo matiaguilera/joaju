@@ -20,14 +20,22 @@ export function getStaticPaths() {
 const { activity, previous, next } = Astro.props;
 const gallery = activity.gallery ?? [];
 const activityDate = (item: { year: number; dateLabel?: string }) => (item.dateLabel ? `${item.dateLabel} de ${item.year}` : String(item.year));
-const activityHref = (item: { year: number; slug: string }) => `/actividades/${item.year}/${item.slug}`;
+const activityHref = (item: { year: number; slug: string }) => `/actividades/${item.year}/${item.slug}/`;
 ---
 
-<BaseLayout title={`${activity.title} | Joaju`} description={activity.summary}>
+<BaseLayout
+  title={`${activity.title} | Joaju`}
+  description={activity.summary}
+  breadcrumbs={[
+    { name: "Actividades", path: "/actividades/" },
+    { name: String(activity.year), path: `/actividades/${activity.year}/` },
+    { name: activity.title, path: activityHref(activity) }
+  ]}
+>
   <main class="relative min-h-screen overflow-clip py-14 md:py-20">
     <div class="pointer-events-none absolute -right-40 -top-48 h-[520px] w-[520px] rounded-full bg-joaju-sand" aria-hidden="true"></div>
     <section class="container-joaju relative">
-      <a href={`/actividades/${activity.year}`} class="link-arrow">
+      <a href={`/actividades/${activity.year}/`} class="link-arrow">
         <HandArrow back /> Volver a {activity.year}
       </a>
 
@@ -76,7 +84,7 @@ const activityHref = (item: { year: number; slug: string }) => `/actividades/${i
           </div>
           <div class="bg-joaju-yellow p-7 text-joaju-dark">
             <p class="m-0 font-display text-xl font-extrabold leading-tight">¿Querés sumarte a la próxima?</p>
-            <a href="/donaciones" class="btn btn-dark mt-4 w-full">Quiero ayudar</a>
+            <a href="/donaciones/" class="btn btn-dark mt-4 w-full">Quiero ayudar</a>
           </div>
         </aside>
       </div>

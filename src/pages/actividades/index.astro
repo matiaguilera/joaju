@@ -9,7 +9,11 @@ const lastYear = activityYears[activityYears.length - 1];
 const preview = 3;
 ---
 
-<BaseLayout title="Actividades | Joaju">
+<BaseLayout
+  title="Actividades | Joaju"
+  description={`Actividades solidarias, donaciones, charlas y campañas de Joaju en Paraguay entre ${firstYear} y ${lastYear}.`}
+  breadcrumbs={[{ name: "Actividades", path: "/actividades/" }]}
+>
   <main class="relative min-h-screen overflow-clip py-14 md:py-20">
     <div class="pointer-events-none absolute -right-40 -top-48 h-[520px] w-[520px] rounded-full bg-joaju-sand" aria-hidden="true"></div>
     <section class="container-joaju relative">
@@ -33,7 +37,7 @@ const preview = 3;
       <div class="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         {activitiesByYear.map(({ year, items }, index) => (
           <a
-            href={`/actividades/${year}`}
+            href={`/actividades/${year}/`}
             class="card group relative flex flex-col overflow-hidden p-7 transition duration-200 hover:-translate-y-1.5 hover:shadow-soft"
             data-animate="up"
             style={`transition-delay:${(index % 3) * 90}ms`}

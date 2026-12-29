@@ -17,11 +17,18 @@ export function getStaticPaths() {
 const { year, items } = Astro.props;
 ---
 
-<BaseLayout title={`Actividades ${year} | Joaju`}>
+<BaseLayout
+  title={`Actividades ${year} | Joaju`}
+  description={`Conocé las actividades solidarias que realizó el voluntariado Joaju en ${year}: ${items.slice(0, 3).map((item) => item.title).join(", ")} y más.`}
+  breadcrumbs={[
+    { name: "Actividades", path: "/actividades/" },
+    { name: String(year), path: `/actividades/${year}/` }
+  ]}
+>
   <main class="relative min-h-screen overflow-clip py-14 md:py-20">
     <div class="pointer-events-none absolute -right-40 -top-48 h-[520px] w-[520px] rounded-full bg-joaju-sand" aria-hidden="true"></div>
     <section class="container-joaju relative">
-      <a href="/actividades" class="link-arrow"><HandArrow back /> Volver a años</a>
+      <a href="/actividades/" class="link-arrow"><HandArrow back /> Volver a años</a>
 
       <div class="mt-8 max-w-3xl">
         <span class="eyebrow">Año {year}</span>
@@ -40,7 +47,7 @@ const { year, items } = Astro.props;
       <div class="mt-10 grid gap-5 md:grid-cols-2">
         {items.map((activity, index) => (
           <a
-            href={`/actividades/${year}/${activity.slug}`}
+            href={`/actividades/${year}/${activity.slug}/`}
             class="card group flex flex-col overflow-hidden transition duration-200 hover:-translate-y-1.5 hover:shadow-soft"
             data-animate="up"
             style={`transition-delay:${(index % 2) * 90}ms`}

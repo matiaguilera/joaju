@@ -5,9 +5,59 @@ import SiteFooter from "../components/SiteFooter.astro";
 
 const {
   title = "Joaju - Dibujando el Futuro",
-  description = "Joaju es el programa de voluntariado de los colaboradores de Datapar: acciones solidarias para construir mejores oportunidades.",
-  home = false
+  description = "Joaju es el programa de voluntariado de los colaboradores de Datapar en Paraguay: acciones solidarias en Ciudad del Este, Asunción y otras comunidades.",
+  home = false,
+  breadcrumbs = []
 } = Astro.props;
+
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const canonical = absolute(Astro.url.pathname);
+const socialImage = absolute("/joaju-compartir.png");
+
+// Datos estructurados: le indican a Google qué es Joaju y la ruta de cada página.
+const structuredData = home
+  ? {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": absolute("/#sitio"),
+          name: "Joaju",
+          alternateName: ["Voluntariado Joaju", "Joaju Paraguay"],
+          url: absolute("/"),
+          inLanguage: "es-PY",
+          publisher: { "@id": absolute("/#organizacion") }
+        },
+        {
+          "@type": "Organization",
+          "@id": absolute("/#organizacion"),
+          name: "Joaju",
+          alternateName: "Voluntariado Joaju",
+          slogan: "Dibujando el futuro",
+          description,
+          url: absolute("/"),
+          logo: absolute("/icono.png"),
+          image: socialImage,
+          foundingDate: "2021",
+          email: "joajuvoluntario@gmail.com",
+          telephone: "+595986303376",
+          address: { "@type": "PostalAddress", addressLocality: "Ciudad del Este", addressCountry: "PY" },
+          areaServed: { "@type": "Country", name: "Paraguay" },
+          parentOrganization: { "@type": "Organization", name: "Datapar", url: "https://datapar.com.py" },
+          sameAs: ["https://instagram.com/joajupy", "https://www.linkedin.com/company/joaju/"]
+        }
+      ]
+    }
+  : breadcrumbs.length > 0 && {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [{ name: "Joaju", path: "/" }, ...breadcrumbs].map((item, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: item.name,
+        item: absolute(item.path)
+      }))
+    };
 ---
 
 <!doctype html>
@@ -17,8 +67,24 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#fff8ec" />
-    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icono.png" />
+    <link rel="apple-touch-icon" href="/icono-apple.png" />
+    <link rel="canonical" href={canonical} />
     <title>{title}</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Joaju" />
+    <meta property="og:locale" content="es_PY" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Joaju - Dibujando el futuro" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {structuredData && (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, "\\u003c")} />
+    )}
     <script is:inline>
       document.documentElement.classList.add("js");
     </script>
