@@ -228,6 +228,67 @@
   }
 }
 
+/* Menú móvil: tres líneas a mano alzada y una X que se dibujan trazo a trazo. */
+.menu-icon path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 1 2;
+}
+
+/* Al cerrar, las líneas se dibujan de arriba abajo mientras la X se desvanece. */
+.menu-icon-lines path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 260ms cubic-bezier(0.65, 0, 0.35, 1) var(--delay, 80ms);
+}
+
+.menu-icon-lines path:nth-child(2) {
+  --delay: 200ms;
+}
+
+.menu-icon-lines path:nth-child(3) {
+  --delay: 320ms;
+}
+
+/* Cerrado, la X se oculta para que no asomen las puntas redondeadas del trazo. */
+.menu-icon-cross path {
+  opacity: 0;
+  stroke-dashoffset: 1.1;
+  transition:
+    stroke-dashoffset 300ms cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 150ms ease;
+}
+
+[data-mobile-menu][open] .menu-icon-lines path {
+  opacity: 0;
+  stroke-dashoffset: 1.1;
+  transition:
+    stroke-dashoffset 200ms ease,
+    opacity 150ms ease;
+}
+
+[data-mobile-menu][open] .menu-icon-cross path {
+  opacity: 1;
+  stroke-dashoffset: 0;
+}
+
+[data-mobile-menu][open] .menu-icon-cross path + path {
+  transition-delay: 180ms;
+}
+
+.menu-panel {
+  transform-origin: top right;
+  animation: menu-in 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.95);
+  }
+}
+
 /* Trazos que "se dibujan": subrayados y líneas a mano alzada. */
 .scribble {
   overflow: visible;
@@ -321,8 +382,13 @@ main > section:not(#inicio) {
     transition: none;
   }
 
-  .float-slow {
+  .float-slow,
+  .menu-panel {
     animation: none;
+  }
+
+  .menu-icon path {
+    transition: none !important;
   }
 
   .btn,
