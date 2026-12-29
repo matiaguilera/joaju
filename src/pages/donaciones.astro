@@ -10,6 +10,7 @@ const ways = [
 ];
 
 const helpOptions = [
+  { value: "Ser voluntario (colaborador de Datapar)", label: "Ser voluntario", note: "Solo para colaboradores de Datapar" },
   { value: "Aporte monetario", label: "Aporte monetario" },
   { value: "Insumos", label: "Ropa o insumos" },
   { value: "Servicios o alianzas", label: "Servicios o alianzas" },
@@ -34,7 +35,7 @@ const helpOptions = [
           </span>
         </h1>
         <p class="mt-7 mb-0 text-lg leading-8 text-joaju-muted">
-          Completa este formulario para contarnos cómo te gustaría colaborar. Puedes donar, sumarte como
+          Completá este formulario para contarnos cómo te gustaría colaborar. Podés donar, sumarte como
           voluntario o aportar desde tus recursos, tu tiempo o tus contactos.
         </p>
 
@@ -59,7 +60,7 @@ const helpOptions = [
       >
         <input type="hidden" name="_subject" value="Nueva solicitud de ayuda desde Joaju" />
         <input type="hidden" name="_template" value="table" />
-        <input type="hidden" name="_next" value="https://joaju-phi.vercel.app/?donacion=enviada" />
+        <input type="hidden" name="_next" value="https://joaju.info/?donacion=enviada" />
         <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" />
 
         <div class="grid gap-5 md:grid-cols-2">
@@ -83,9 +84,12 @@ const helpOptions = [
           <legend class="field-label p-0">¿Cómo te gustaría ayudar?</legend>
           <div class="mt-3 grid gap-3 sm:grid-cols-2">
             {helpOptions.map((option) => (
-              <label class="flex cursor-pointer items-center gap-3 rounded-2xl border-2 border-joaju-dark/12 bg-white px-4 py-3 font-bold text-joaju-dark transition hover:border-joaju-dark/40 has-[:checked]:border-joaju-dark has-[:checked]:bg-joaju-yellow has-[:focus-visible]:border-joaju-orange">
-                <input type="checkbox" name="ayuda" value={option.value} class="h-5 w-5 accent-[#00282f]" />
-                <span>{option.label}</span>
+              <label class:list={["flex cursor-pointer items-center gap-3 rounded-2xl border-2 border-joaju-dark/12 bg-white px-4 py-3 font-bold text-joaju-dark transition hover:border-joaju-dark/40 has-[:checked]:border-joaju-dark has-[:checked]:bg-joaju-yellow has-[:focus-visible]:border-joaju-orange", option.note && "sm:col-span-2"]}>
+                <input type="checkbox" name="ayuda" value={option.value} class="h-5 w-5 shrink-0 accent-[#00282f]" />
+                <span>
+                  {option.label}
+                  {option.note && <span class="block text-sm font-semibold leading-5 text-joaju-dark/75">{option.note}</span>}
+                </span>
               </label>
             ))}
           </div>
@@ -93,7 +97,7 @@ const helpOptions = [
 
         <label class="mt-7 grid gap-2">
           <span class="field-label">Mensaje <span class="font-semibold normal-case tracking-normal text-joaju-muted">(opcional)</span></span>
-          <textarea name="mensaje" placeholder="Cuéntanos cómo te gustaría colaborar" class="field min-h-36"></textarea>
+          <textarea name="mensaje" placeholder="Contanos cómo te gustaría colaborar" class="field min-h-36"></textarea>
         </label>
 
         <button type="submit" class="btn btn-yellow mt-8 w-full sm:w-auto sm:min-w-[220px]">

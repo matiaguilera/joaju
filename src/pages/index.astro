@@ -89,36 +89,9 @@ const quotes = [
   }
 ];
 
-const announcements = [
-  {
-    title: "Banco de Sangre",
-    description: "Una iniciativa orientada a promover la donación voluntaria y el compromiso solidario con la comunidad.",
-    href: "/actividades/2026/banco-de-sangre",
-    icon: "drop",
-    tile: "bg-joaju-orange text-white"
-  },
-  {
-    title: "Capacitación Primeros Auxilios",
-    description: "Una actividad pensada para fortalecer conocimientos básicos y preparación ante situaciones de emergencia.",
-    href: "/actividades/2026/capacitacion-primeros-auxilios",
-    icon: "aid",
-    tile: "bg-joaju-dark text-joaju-yellow"
-  },
-  {
-    title: "Campaña Manos que abrigan",
-    description: "Una campaña solidaria enfocada en acompañar a quienes más lo necesitan con abrigo y apoyo cercano.",
-    href: "/actividades/2026/campana-manos-que-abrigan",
-    icon: "heart",
-    tile: "bg-joaju-yellow text-joaju-dark"
-  }
-];
-
 const icons: Record<string, string[]> = {
   pencil: ["M4 20l1-4.2L16.4 4.4a2.1 2.1 0 0 1 3 3L8 18.8 4 20Z", "M14.4 6.6l3 3"],
-  sunrise: ["M3 18h18", "M6.5 18a5.5 5.5 0 0 1 11 0", "M12 6v2.5", "M5 10.5l1.8 1.8", "M19 10.5l-1.8 1.8"],
-  drop: ["M12 3.2S18 9.3 18 13.6a6 6 0 0 1-12 0C6 9.3 12 3.2 12 3.2Z", "M9.4 14.2a2.7 2.7 0 0 0 2.2 2.4"],
-  aid: ["M5.5 7h13A2.5 2.5 0 0 1 21 9.5v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.500v-8A2.5 2.5 0 0 1 5.5 7Z", "M9 7V5.500A1.5 1.5 0 0 1 10.500 4h3A1.5 1.5 0 0 1 15 5.500V7", "M12 10.500v6", "M9 13.500h6"],
-  heart: ["M12 20.200S4.5 15.700 4.5 10.200A4.2 4.2 0 0 1 12 7.600a4.200 4.200 0 0 1 7.500 2.600C19.500 15.700 12 20.200 12 20.200Z"]
+  sunrise: ["M3 18h18", "M6.5 18a5.5 5.5 0 0 1 11 0", "M12 6v2.5", "M5 10.5l1.8 1.8", "M19 10.5l-1.8 1.8"]
 };
 ---
 
@@ -327,7 +300,7 @@ const icons: Record<string, string[]> = {
             <span class="eyebrow">Actividades</span>
             <h2 class="heading-section">Nuestro recorrido, año por año</h2>
             <p class="mt-4 mb-0 text-lg leading-8 text-joaju-muted">
-              Elige un año para explorar las actividades realizadas y entrar luego al detalle completo de cada una.
+              Elegí un año para explorar las actividades realizadas y entrar luego al detalle completo de cada una.
             </p>
           </div>
           <a href="/actividades" class="link-arrow">Ver todas las actividades <span aria-hidden="true">→</span></a>
@@ -353,32 +326,8 @@ const icons: Record<string, string[]> = {
       </div>
     </section>
 
-    <!-- Anuncios -->
-    <section id="anuncios" class="bg-joaju-paper py-20 md:py-28">
-      <div class="container-joaju">
-        <div class="max-w-2xl" data-animate="up">
-          <span class="eyebrow">Lo que viene</span>
-          <h2 class="heading-section">Anuncios y próximos eventos</h2>
-        </div>
-        <div class="mt-12 grid gap-5 md:grid-cols-3">
-          {announcements.map((item, index) => (
-            <a href={item.href} class="group flex flex-col rounded-[2rem] border border-joaju-dark/8 bg-joaju-cream p-7 transition duration-200 hover:-translate-y-1.5 hover:shadow-soft" data-animate="up" style={`transition-delay:${index * 120}ms`}>
-              <span class:list={["inline-flex h-[72px] w-[72px] items-center justify-center rounded-[1.4rem] transition duration-200 group-hover:-rotate-6", item.tile]}>
-                <svg class="h-9 w-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  {icons[item.icon].map((d) => <path d={d} />)}
-                </svg>
-              </span>
-              <h3 class="mt-6 mb-0 text-[1.6rem] font-extrabold leading-tight text-joaju-dark">{item.title}</h3>
-              <p class="mt-3 mb-6 leading-7 text-joaju-muted">{item.description}</p>
-              <span class="link-arrow mt-auto">Ver detalle <span aria-hidden="true">→</span></span>
-            </a>
-          ))}
-        </div>
-      </div>
-    </section>
-
     <!-- Equipo -->
-    <section id="equipo" class="py-20 md:py-28">
+    <section id="equipo" class="bg-joaju-paper py-20 md:py-28">
       <div class="container-joaju">
         <div class="mx-auto max-w-2xl text-center" data-animate="up">
           <span class="eyebrow">Equipo</span>
@@ -388,7 +337,7 @@ const icons: Record<string, string[]> = {
           {committee.map((person, index) => (
             <li class="group w-1/2 px-2.5 text-center sm:w-1/3 lg:w-1/4" data-animate="up" style={`transition-delay:${(index % 4) * 80}ms`}>
               <div class:list={["mx-auto h-[124px] w-[124px] rounded-full p-[5px] transition duration-300 group-hover:-translate-y-1 group-hover:rotate-3 md:h-[148px] md:w-[148px]", index % 2 === 0 ? "bg-joaju-yellow" : "bg-joaju-orange"]}>
-                <img src={person.image} alt="" width="264" height="264" loading="lazy" decoding="async" class="h-full w-full rounded-full border-4 border-joaju-cream object-cover" />
+                <img src={person.image} alt="" width="264" height="264" loading="lazy" decoding="async" class="h-full w-full rounded-full border-4 border-joaju-paper object-cover" />
               </div>
               <h3 class="mt-4 mb-0 text-[1.3rem] font-bold leading-tight text-joaju-dark">{person.name}</h3>
               <p class:list={["mx-auto mt-2 mb-0 w-fit text-sm font-bold", isPresident(person.role) ? "font-extrabold text-joaju-ember" : "text-joaju-muted"]}>
@@ -401,7 +350,7 @@ const icons: Record<string, string[]> = {
     </section>
 
     <!-- Identidad visual -->
-    <section id="identidad-visual" class="bg-joaju-paper py-20 md:py-28">
+    <section id="identidad-visual" class="py-20 md:py-28">
       <div class="container-joaju grid items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
         <div data-animate="up">
           <span class="eyebrow">Identidad visual</span>
@@ -424,10 +373,10 @@ const icons: Record<string, string[]> = {
               <span class="text-joaju-ember">Joaju</span>
             </figcaption>
           </figure>
-          <div class="mt-5 flex flex-wrap items-center gap-5 rounded-[2rem] bg-joaju-cream p-5 md:p-6">
+          <div class="mt-5 flex flex-wrap items-center gap-5 rounded-[2rem] bg-joaju-paper p-5 md:p-6">
             <div class="flex shrink-0 -space-x-5" aria-hidden="true">
-              <span class="h-16 w-16 rounded-full border-4 border-joaju-cream bg-joaju-yellow"></span>
-              <span class="h-16 w-16 rounded-full border-4 border-joaju-cream bg-joaju-orange"></span>
+              <span class="h-16 w-16 rounded-full border-4 border-joaju-paper bg-joaju-yellow"></span>
+              <span class="h-16 w-16 rounded-full border-4 border-joaju-paper bg-joaju-orange"></span>
             </div>
             <p class="m-0 min-w-[14rem] flex-1 font-semibold leading-7 text-joaju-dark">
               Utilizamos colores cálidos y contrastados que refuerzan la idea de unión y alegría que quiere transmitir el proyecto.
@@ -454,7 +403,7 @@ const icons: Record<string, string[]> = {
           </p>
           <div class="mt-9 flex flex-wrap gap-4">
             <a class="btn btn-dark min-w-[200px]" href="/donaciones">Quiero ayudar</a>
-            <a class="btn btn-outline min-w-[200px]" href="https://instagram.com/joajupy" target="_blank" rel="noopener noreferrer">Síguenos en Instagram</a>
+            <a class="btn btn-outline min-w-[200px]" href="https://instagram.com/joajupy" target="_blank" rel="noopener noreferrer">Seguinos en Instagram</a>
           </div>
         </div>
 

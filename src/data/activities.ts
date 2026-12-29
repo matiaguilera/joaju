@@ -501,12 +501,7 @@ export const activities: ActivityItem[] = [
       "La actividad combina difusión, convocatoria y acompañamiento para que más personas puedan sumarse de manera informada y segura.",
       "Además de la jornada principal, se trabaja en sensibilización para instalar el tema como parte de una cultura solidaria sostenida."
     ],
-    heroImage: "https://images.unsplash.com/photo-1615461066841-6116e61058f4?auto=format&fit=crop&w=1000&q=75",
-    gallery: [
-      "https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=700&q=75",
-      "https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=700&q=75",
-      "https://images.unsplash.com/photo-1581595219315-a187dd40c322?auto=format&fit=crop&w=700&q=75"
-    ],
+    gallery: [],
     dateLabel: "Abril",
     location: "Asunción, Paraguay"
   },
@@ -520,12 +515,7 @@ export const activities: ActivityItem[] = [
       "Se trabajan nociones de prevención, asistencia inicial y respuesta organizada frente a distintos tipos de emergencias.",
       "Esta actividad refuerza la idea de que el voluntariado también se construye con preparación y aprendizaje compartido."
     ],
-    heroImage: "https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=1000&q=75",
-    gallery: [
-      "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=700&q=75",
-      "https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=700&q=75",
-      "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=700&q=75"
-    ],
+    gallery: [],
     dateLabel: "Junio",
     location: "Asunción, Paraguay"
   },
@@ -539,12 +529,7 @@ export const activities: ActivityItem[] = [
       "Además de la recolección, se organizan jornadas de clasificación, armado de kits y entrega acompañada por voluntarios.",
       "Es una propuesta que expresa con claridad el costado más cálido y cercano de Joaju."
     ],
-    heroImage: "https://images.unsplash.com/photo-1516826957135-700dedea698c?auto=format&fit=crop&w=1000&q=75",
-    gallery: [
-      "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=700&q=75",
-      "https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=700&q=75",
-      "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=700&q=75"
-    ],
+    gallery: [],
     dateLabel: "Invierno",
     location: "Asunción y Central"
   }
