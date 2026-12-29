@@ -1,0 +1,10 @@
+---
+// Flecha a mano alzada para los enlaces. Quieta por defecto; con mouse se vuelve a
+// dibujar cuando el enlace que la contiene recibe el cursor (ver .hand-arrow en global.css).
+const { class: className = "w-[1.15rem]", back = false } = Astro.props;
+---
+
+<svg class:list={["hand-arrow shrink-0", back && "-scale-x-100", className]} viewBox="0 0 22 16" aria-hidden="true">
+  <path pathLength="1" d="M2 8.6Q8 7 19.5 8" />
+  <path pathLength="1" d="M14 2.5Q16.5 6 19.8 8Q16.5 10 14.5 13.5" />
+</svg>

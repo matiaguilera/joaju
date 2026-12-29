@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import HandArrow from "../components/HandArrow.astro";
 import Scribble from "../components/Scribble.astro";
 import { activities, activitiesByYear } from "../data/activities";
 
@@ -311,7 +312,7 @@ const icons: Record<string, string[]> = {
               Elegí un año para explorar las actividades realizadas y entrar luego al detalle completo de cada una.
             </p>
           </div>
-          <a href="/actividades" class="link-arrow">Ver todas las actividades <span aria-hidden="true">→</span></a>
+          <a href="/actividades" class="link-arrow">Ver todas las actividades <HandArrow /></a>
         </div>
 
         <div class="mt-12 grid grid-cols-2 gap-4 md:grid-cols-5">
@@ -328,10 +329,7 @@ const icons: Record<string, string[]> = {
                 <span class="text-sm font-bold text-joaju-muted md:text-base">
                   {items.length} {items.length === 1 ? "actividad" : "actividades"}
                 </span>
-                <svg class="hand-arrow w-5 shrink-0 md:w-6" viewBox="0 0 22 16" aria-hidden="true">
-                  <path pathLength="1" d="M2 8.6Q8 7 19.5 8" />
-                  <path pathLength="1" d="M14 2.5Q16.5 6 19.8 8Q16.5 10 14.5 13.5" />
-                </svg>
+                <HandArrow class="w-5 md:w-6" />
               </span>
             </a>
           ))}

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import HandArrow from "../../components/HandArrow.astro";
 import YearTabs from "../../components/YearTabs.astro";
 import { activityYears, getYearActivities } from "../../data/activities";
 
@@ -20,7 +21,7 @@ const { year, items } = Astro.props;
   <main class="relative min-h-screen overflow-clip py-14 md:py-20">
     <div class="pointer-events-none absolute -right-40 -top-48 h-[520px] w-[520px] rounded-full bg-joaju-sand" aria-hidden="true"></div>
     <section class="container-joaju relative">
-      <a href="/actividades" class="link-arrow"><span aria-hidden="true">←</span> Volver a años</a>
+      <a href="/actividades" class="link-arrow"><HandArrow back /> Volver a años</a>
 
       <div class="mt-8 max-w-3xl">
         <span class="eyebrow">Año {year}</span>
@@ -66,7 +67,7 @@ const { year, items } = Astro.props;
               </div>
               <h2 class="mt-5 mb-0 text-[1.7rem] font-extrabold leading-tight text-joaju-dark">{activity.title}</h2>
               <p class="mt-3 mb-6 leading-7 text-joaju-muted">{activity.summary}</p>
-              <span class="link-arrow mt-auto">Ver actividad <span aria-hidden="true">→</span></span>
+              <span class="link-arrow mt-auto">Ver actividad <HandArrow /></span>
             </div>
           </a>
         ))}

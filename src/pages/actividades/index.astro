@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import HandArrow from "../../components/HandArrow.astro";
 import Scribble from "../../components/Scribble.astro";
 import { activitiesByYear, activityYears } from "../../data/activities";
 
@@ -12,7 +13,7 @@ const preview = 3;
   <main class="relative min-h-screen overflow-clip py-14 md:py-20">
     <div class="pointer-events-none absolute -right-40 -top-48 h-[520px] w-[520px] rounded-full bg-joaju-sand" aria-hidden="true"></div>
     <section class="container-joaju relative">
-      <a href="/#actividades" class="link-arrow"><span aria-hidden="true">←</span> Volver al inicio</a>
+      <a href="/#actividades" class="link-arrow"><HandArrow back /> Volver al inicio</a>
 
       <div class="mt-8 max-w-3xl" data-animate="up">
         <span class="eyebrow">Actividades por año</span>
@@ -55,7 +56,7 @@ const preview = 3;
                 <li class="pl-5 text-sm font-bold text-joaju-dark/70">y {items.length - preview} más</li>
               )}
             </ul>
-            <span class="link-arrow mt-auto">Ver año completo <span aria-hidden="true">→</span></span>
+            <span class="link-arrow mt-auto">Ver año completo <HandArrow /></span>
           </a>
         ))}
       </div>

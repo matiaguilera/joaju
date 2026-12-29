@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
+import HandArrow from "../../../components/HandArrow.astro";
 import { activities } from "../../../data/activities";
 
 export function getStaticPaths() {
@@ -27,7 +28,7 @@ const activityHref = (item: { year: number; slug: string }) => `/actividades/${i
     <div class="pointer-events-none absolute -right-40 -top-48 h-[520px] w-[520px] rounded-full bg-joaju-sand" aria-hidden="true"></div>
     <section class="container-joaju relative">
       <a href={`/actividades/${activity.year}`} class="link-arrow">
-        <span aria-hidden="true">←</span> Volver a {activity.year}
+        <HandArrow back /> Volver a {activity.year}
       </a>
 
       <div class="mt-8 grid gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:gap-14">
@@ -105,7 +106,7 @@ const activityHref = (item: { year: number; slug: string }) => `/actividades/${i
     <nav class="container-joaju relative mt-20 grid gap-4 border-t-2 border-dashed border-joaju-dark/15 pt-8 sm:grid-cols-2" aria-label="Otras actividades">
       {previous ? (
         <a href={activityHref(previous)} class="card group p-5 transition duration-200 hover:-translate-y-1 hover:shadow-soft">
-          <span class="text-sm font-extrabold uppercase tracking-[0.14em] text-joaju-ember">← Anterior</span>
+          <span class="flex items-center gap-2 text-sm font-extrabold uppercase tracking-[0.14em] text-joaju-ember"><HandArrow back /> Anterior</span>
           <span class="mt-1 block font-display text-xl font-bold leading-tight text-joaju-dark">{previous.title}</span>
           <span class="mt-1 block text-sm font-semibold text-joaju-muted">{activityDate(previous)}</span>
         </a>
@@ -114,7 +115,7 @@ const activityHref = (item: { year: number; slug: string }) => `/actividades/${i
       )}
       {next && (
         <a href={activityHref(next)} class="card group p-5 text-right transition duration-200 hover:-translate-y-1 hover:shadow-soft">
-          <span class="text-sm font-extrabold uppercase tracking-[0.14em] text-joaju-ember">Siguiente →</span>
+          <span class="flex items-center justify-end gap-2 text-sm font-extrabold uppercase tracking-[0.14em] text-joaju-ember">Siguiente <HandArrow /></span>
           <span class="mt-1 block font-display text-xl font-bold leading-tight text-joaju-dark">{next.title}</span>
           <span class="mt-1 block text-sm font-semibold text-joaju-muted">{activityDate(next)}</span>
         </a>

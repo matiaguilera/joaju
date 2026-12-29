@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import HandArrow from "../components/HandArrow.astro";
 import Scribble from "../components/Scribble.astro";
 
 const ways = [
@@ -23,7 +24,7 @@ const helpOptions = [
     <div class="pointer-events-none absolute -right-40 -top-48 h-[520px] w-[520px] rounded-full bg-joaju-sand" aria-hidden="true"></div>
     <section class="container-joaju relative grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
       <div data-animate="up">
-        <a href="/" class="link-arrow"><span aria-hidden="true">←</span> Volver al inicio</a>
+        <a href="/" class="link-arrow"><HandArrow back /> Volver al inicio</a>
         <div class="mt-8">
           <span class="eyebrow">Donaciones</span>
         </div>
