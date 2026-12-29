@@ -167,7 +167,7 @@ const icons: Record<string, string[]> = {
     <section class="bg-joaju-dark text-white" aria-label="Joaju en cifras">
       <dl class="container-joaju my-0 grid grid-cols-2 gap-x-6 gap-y-8 py-10 md:grid-cols-4 md:py-12">
         {stats.map((stat, index) => (
-          <div class="flex flex-col-reverse" data-animate="up" style={`transition-delay:${index * 90}ms`}>
+          <div class="flex flex-col-reverse justify-end" data-animate="up" style={`transition-delay:${index * 90}ms`}>
             <dt class="mt-1 max-w-[13rem] text-[0.95rem] font-semibold leading-6 text-white/75">{stat.label}</dt>
             <dd class:list={["m-0 font-display text-[clamp(2.4rem,5vw,3.4rem)] font-extrabold leading-none", index % 2 === 0 ? "text-joaju-yellow" : "text-joaju-orange"]}>
               {stat.value}
