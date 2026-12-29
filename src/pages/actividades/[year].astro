@@ -58,9 +58,11 @@ const { year, items } = Astro.props;
             <div class="flex flex-1 flex-col p-7">
               <div class="flex flex-wrap items-center gap-2 text-sm font-extrabold">
                 <span class:list={["rounded-full px-3 py-1 text-joaju-dark", index % 2 === 0 ? "bg-joaju-yellow" : "bg-joaju-orange"]}>
-                  {activity.dateLabel}
+                  {activity.dateLabel ?? activity.year}
                 </span>
-                <span class="rounded-full bg-joaju-cream px-3 py-1 text-joaju-muted">{activity.location}</span>
+                {activity.location && (
+                  <span class="rounded-full bg-joaju-cream px-3 py-1 text-joaju-muted">{activity.location}</span>
+                )}
               </div>
               <h2 class="mt-5 mb-0 text-[1.7rem] font-extrabold leading-tight text-joaju-dark">{activity.title}</h2>
               <p class="mt-3 mb-6 leading-7 text-joaju-muted">{activity.summary}</p>

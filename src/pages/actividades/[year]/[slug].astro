@@ -18,6 +18,7 @@ export function getStaticPaths() {
 
 const { activity, previous, next } = Astro.props;
 const gallery = activity.gallery ?? [];
+const activityDate = (item: { year: number; dateLabel?: string }) => (item.dateLabel ? `${item.dateLabel} de ${item.year}` : String(item.year));
 const activityHref = (item: { year: number; slug: string }) => `/actividades/${item.year}/${item.slug}`;
 ---
 
@@ -31,7 +32,7 @@ const activityHref = (item: { year: number; slug: string }) => `/actividades/${i
 
       <div class="mt-8 grid gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:gap-14">
         <div>
-          <span class="eyebrow">{activity.year} · {activity.dateLabel}</span>
+          <span class="eyebrow">{activity.dateLabel ? `${activity.year} · ${activity.dateLabel}` : activity.year}</span>
           <h1 class="mt-4 mb-0 text-[clamp(2.6rem,6vw,4.4rem)] font-extrabold leading-[0.98] tracking-[-0.02em] text-joaju-dark">
             {activity.title}
           </h1>
@@ -62,12 +63,14 @@ const activityHref = (item: { year: number; slug: string }) => `/actividades/${i
             <dl class="m-0 mt-6 grid gap-5">
               <div>
                 <dt class="text-xs font-extrabold uppercase tracking-[0.16em] text-white/60">Fecha</dt>
-                <dd class="m-0 mt-1 text-lg font-bold">{activity.dateLabel} de {activity.year}</dd>
+                <dd class="m-0 mt-1 text-lg font-bold">{activityDate(activity)}</dd>
               </div>
-              <div>
-                <dt class="text-xs font-extrabold uppercase tracking-[0.16em] text-white/60">Lugar</dt>
-                <dd class="m-0 mt-1 text-lg font-bold">{activity.location}</dd>
-              </div>
+              {activity.location && (
+                <div>
+                  <dt class="text-xs font-extrabold uppercase tracking-[0.16em] text-white/60">Lugar</dt>
+                  <dd class="m-0 mt-1 text-lg font-bold">{activity.location}</dd>
+                </div>
+              )}
             </dl>
           </div>
           <div class="bg-joaju-yellow p-7 text-joaju-dark">
@@ -104,7 +107,7 @@ const activityHref = (item: { year: number; slug: string }) => `/actividades/${i
         <a href={activityHref(previous)} class="card group p-5 transition duration-200 hover:-translate-y-1 hover:shadow-soft">
           <span class="text-sm font-extrabold uppercase tracking-[0.14em] text-joaju-ember">← Anterior</span>
           <span class="mt-1 block font-display text-xl font-bold leading-tight text-joaju-dark">{previous.title}</span>
-          <span class="mt-1 block text-sm font-semibold text-joaju-muted">{previous.dateLabel} de {previous.year}</span>
+          <span class="mt-1 block text-sm font-semibold text-joaju-muted">{activityDate(previous)}</span>
         </a>
       ) : (
         <span class="hidden sm:block"></span>
@@ -113,7 +116,7 @@ const activityHref = (item: { year: number; slug: string }) => `/actividades/${i
         <a href={activityHref(next)} class="card group p-5 text-right transition duration-200 hover:-translate-y-1 hover:shadow-soft">
           <span class="text-sm font-extrabold uppercase tracking-[0.14em] text-joaju-ember">Siguiente →</span>
           <span class="mt-1 block font-display text-xl font-bold leading-tight text-joaju-dark">{next.title}</span>
-          <span class="mt-1 block text-sm font-semibold text-joaju-muted">{next.dateLabel} de {next.year}</span>
+          <span class="mt-1 block text-sm font-semibold text-joaju-muted">{activityDate(next)}</span>
         </a>
       )}
     </nav>

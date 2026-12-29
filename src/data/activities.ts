@@ -6,8 +6,8 @@ export type ActivityItem = {
   description: string[];
   heroImage?: string;
   gallery: string[];
-  dateLabel: string;
-  location: string;
+  dateLabel?: string;
+  location?: string;
 };
 
 export const activityYears = [2022, 2023, 2024, 2025, 2026];
@@ -503,7 +503,7 @@ export const activities: ActivityItem[] = [
     ],
     gallery: [],
     dateLabel: "Abril",
-    location: "Asunción, Paraguay"
+    location: "Ciudad del Este, Paraguay"
   },
   {
     slug: "capacitacion-primeros-auxilios",
@@ -517,7 +517,7 @@ export const activities: ActivityItem[] = [
     ],
     gallery: [],
     dateLabel: "Junio",
-    location: "Asunción, Paraguay"
+    location: "Ciudad del Este, Paraguay"
   },
   {
     slug: "campana-manos-que-abrigan",
@@ -532,6 +532,79 @@ export const activities: ActivityItem[] = [
     gallery: [],
     dateLabel: "Invierno",
     location: "Asunción y Central"
+  },
+  {
+    slug: "san-juan-comidas-tipicas",
+    year: 2026,
+    title: "San Juan: Comidas Típicas",
+    summary: "Festejo de San Juan con comidas típicas.",
+    description: [],
+    gallery: []
+  },
+  {
+    slug: "dia-del-nino-apaeh",
+    year: 2026,
+    title: "Día del Niño en la APAEH",
+    summary: "Festejo del Día del Niño en la APAEH.",
+    description: [],
+    gallery: []
+  },
+  {
+    slug: "donacion-mobiliarios-hogar-san-agustin",
+    year: 2026,
+    title: "Donación de Mobiliarios al Hogar San Agustín",
+    summary: "Entrega de mobiliarios al Hogar San Agustín.",
+    description: [],
+    gallery: []
+  },
+  {
+    slug: "jornada-septiembre-amarillo",
+    year: 2026,
+    title: "Jornada Septiembre Amarillo",
+    summary: "Jornada en el marco de Septiembre Amarillo, mes de la prevención del suicidio.",
+    description: [],
+    gallery: [],
+    dateLabel: "Septiembre"
+  },
+  {
+    slug: "torneo-joaju",
+    year: 2026,
+    title: "Torneo Joaju",
+    summary: "Torneo organizado por Joaju.",
+    description: [],
+    gallery: []
+  },
+  {
+    slug: "visita-hogar-ancianos-san-francisco-de-asis",
+    year: 2026,
+    title: "Visita al Hogar de Ancianos San Francisco de Asís",
+    summary: "Visita a las personas mayores del Hogar de Ancianos San Francisco de Asís.",
+    description: [],
+    gallery: []
+  },
+  {
+    slug: "luminarias-escuela-san-agustin",
+    year: 2026,
+    title: "Entrega de Luminarias en la Escuela San Agustín",
+    summary: "Entrega de luminarias a la Escuela San Agustín.",
+    description: [],
+    gallery: []
+  },
+  {
+    slug: "dia-del-voluntario-techo-alto-parana",
+    year: 2026,
+    title: "Día del Voluntario: Charla Integrativa",
+    summary: "Charla integrativa de Techo Alto Paraná y Joaju por el Día del Voluntario.",
+    description: [],
+    gallery: []
+  },
+  {
+    slug: "colecta-inundaciones",
+    year: 2026,
+    title: "Colecta Benéfica por las Inundaciones",
+    summary: "Colecta a favor de los compatriotas afectados por las inundaciones.",
+    description: [],
+    gallery: []
   }
 ];
 
